@@ -50,7 +50,23 @@ jobs:
           fi
 
 
-          ./gradlew assembleDebug
+          cat << 'EOF' > fix-repos.init.gradle
+          allprojects {
+            buildscript {
+              repositories {
+                google()
+                mavenCentral()
+              }
+            }
+            repositories {
+              google()
+              mavenCentral()
+            }
+          }
+          EOF
+
+
+          ./gradlew assembleDebug --init-script fix-repos.init.gradle --refresh-dependencies --stacktrace
 
 
       - name: Upload Wear OS APK Artifact
