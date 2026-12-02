@@ -51,16 +51,12 @@ jobs:
 
 
           cat << 'EOF' > fix-repos.init.gradle
-          allprojects {
-            buildscript {
+          settingsEvaluated { settings ->
+            settings.dependencyResolutionManagement {
               repositories {
                 google()
                 mavenCentral()
               }
-            }
-            repositories {
-              google()
-              mavenCentral()
             }
           }
           EOF
